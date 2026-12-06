@@ -142,6 +142,11 @@ def get_args(argv=None):
                    help="pre-commitment objective (Rockafellar-Uryasev / Bauerle-Ott): state + accumulated P&L W_t, "
                         "reward shaped to g(W_{t+1}) - g(W_t) with g(W) = min(W + b, 0), so the return is "
                         "-(episode loss - b)^+; the critic objective is its mean (use --train_obj mean)")
+    g.add_argument("--precommit_meanvar", default=None, metavar="M,LAM",
+                   help="pre-commitment mean-std objective via the variance embedding (Li and Ng 2000): state + W_t, "
+                        "reward shaped to g(W_{t+1}) - g(W_t) with g(W) = W - LAM (W + M)^2, so the return is "
+                        "-(L + LAM (L - M)^2), L = episode loss; with M = mean loss and LAM = std_coef / (2 std) this "
+                        "is the first-order form of mean + std_coef * std (use --train_obj mean)")
     g.add_argument("--n_envs", type=int, default=1, help="paths simulated in parallel per training episode batch")
     g = ap.add_argument_group("batch B (defaults = PR #3)")
     g.add_argument("--extra_obs", action="store_true", help="state + [time left t/T, volatility V_t]")
@@ -175,7 +180,8 @@ def get_args(argv=None):
     HedgingEnv.extra_obs = bool(a.extra_obs)
     HedgingEnv.band = float(a.band)
     HedgingEnv.rule_obs = bool(a.rule_obs)
-    HedgingEnv.pnl_obs = a.precommit_b is not None
+    assert a.precommit_b is None or a.precommit_meanvar is None, "one pre-commitment objective at a time"
+    HedgingEnv.pnl_obs = a.precommit_b is not None or a.precommit_meanvar is not None
     if a.vega_obs is None:
         a.vega_obs = a.process == "Heston"
     if a.n_train_paths is None:
@@ -338,6 +344,9 @@ def _main(a):
     timing = dict(env=0.0, kernel=0.0, learn=0.0, validation=0.0)
     K = a.n_envs
     gpc = (lambda W: np.minimum(W + a.precommit_b, 0.0)) if a.precommit_b is not None else None
+    if a.precommit_meanvar is not None:
+        _m, _lam = (float(x) for x in a.precommit_meanvar.split(","))
+        gpc = lambda W: W - _lam * (W + _m) ** 2  # noqa: E731
     for ep in range(K - 1, a.train_episodes, K):  # ep = index of the last episode of this batch of K paths
         agent.train_actor = ep >= a.actor_freeze_episodes
         if a.noise_mode == "pre":
@@ -353,13 +362,13 @@ def _main(a):
             _t = time.perf_counter()
             next_obs, r, done, x = env.step(agent.to_env_action(u))
             timing["env"] += time.perf_counter() - _t
-            r_train = r if a.precommit_b is None else gpc(W0 + r) - gpc(W0)
+            r_train = r if gpc is None else gpc(W0 + r) - gpc(W0)
             if kernel is not None:
                 cost = -np.abs(a.spread * x * env.b["h_price"][:, t_now, t_now])
                 _t = time.perf_counter()
                 rk, ok, _, wk = kernel.transition(paths, np.full(K, t_now), env.n.copy(), cost)
                 timing["kernel"] += time.perf_counter() - _t
-                if a.precommit_b is not None:
+                if gpc is not None:
                     W1 = W0[:, None] + rk
                     ok = np.concatenate([ok, np.where(done, 0.0, W1)[..., None]], axis=-1)
                     rk = gpc(W1) - gpc(W0)[:, None]
