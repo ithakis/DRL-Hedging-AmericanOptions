@@ -1,0 +1,33 @@
+{
+  "run_name": "HestonP_cvar_spread0.005_seed4_OBJ",
+  "selected_episode": 18512,
+  "val_score": 32.92508454821047,
+  "seconds_market": 0.11267566680908203,
+  "seconds_train": 3105.7171516418457,
+  "seconds_validation": 59.655999183654785,
+  "seconds_per_1000_episodes": 155.2858575820923,
+  "learner_steps": 74876,
+  "torch_threads": 1,
+  "cpu_count": 8,
+  "timing_seconds": {
+    "env": 14.19,
+    "kernel": 334.5,
+    "learn": 2742.07,
+    "validation": 59.66
+  },
+  "test": {
+    "n_paths": 8192.0,
+    "mean_pnl": -2.763180130191622,
+    "mean_pnl_se": 0.15451544237873555,
+    "std_pnl": 13.984287777976704,
+    "std_pnl_se": 0.18681841680382344,
+    "VaR95": 23.576504423053645,
+    "VaR95_se": 0.3628824553463947,
+    "CVaR95": 32.5792537131785,
+    "CVaR95_se": 0.6706189187837067,
+    "meanstd": -25.7673335249633,
+    "meanstd_se": 0.3211561084986449,
+    "mean_cost": 3.282661197966532,
+    "mean_cost_se": 0.01034643945327473
+  }
+}

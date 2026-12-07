@@ -1,0 +1,33 @@
+{
+  "run_name": "HestonP_meanstd_spread0.02_seed10_OBJ",
+  "selected_episode": 17504,
+  "val_score": 29.591628920849743,
+  "seconds_market": 0.023747920989990234,
+  "seconds_train": 2663.656812429428,
+  "seconds_validation": 47.05323505401611,
+  "seconds_per_1000_episodes": 133.1828406214714,
+  "learner_steps": 74876,
+  "torch_threads": 1,
+  "cpu_count": 8,
+  "timing_seconds": {
+    "env": 15.27,
+    "kernel": 280.12,
+    "learn": 2354.11,
+    "validation": 47.06
+  },
+  "test": {
+    "n_paths": 8192.0,
+    "mean_pnl": -7.921940277237553,
+    "mean_pnl_se": 0.14607987978544504,
+    "std_pnl": 13.220834410095431,
+    "std_pnl_se": 0.1702083935440681,
+    "VaR95": 31.94247790057135,
+    "VaR95_se": 0.4926358148261534,
+    "CVaR95": 43.22659853884151,
+    "CVaR95_se": 0.7813191159153606,
+    "meanstd": -29.670212881844538,
+    "meanstd_se": 0.36948486330346947,
+    "mean_cost": 7.978607233476532,
+    "mean_cost_se": 0.04942929612445524
+  }
+}
