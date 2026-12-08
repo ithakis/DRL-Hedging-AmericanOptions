@@ -1,0 +1,33 @@
+{
+  "run_name": "BS_meanstd_spread0.005_seed3",
+  "selected_episode": 30000,
+  "val_score": 5.085036132865961,
+  "seconds_market": 0.0336000919342041,
+  "seconds_train": 7251.140781164169,
+  "seconds_validation": 156.12508726119995,
+  "seconds_per_1000_episodes": 181.27851952910424,
+  "learner_steps": 149876,
+  "torch_threads": 1,
+  "cpu_count": 8,
+  "timing_seconds": {
+    "env": 194.03,
+    "kernel": 0.0,
+    "learn": 6627.39,
+    "validation": 156.13
+  },
+  "test": {
+    "n_paths": 8192.0,
+    "mean_pnl": -2.943183956367079,
+    "mean_pnl_se": 0.014273818004614674,
+    "std_pnl": 1.2918396737183795,
+    "std_pnl_se": 0.020376091862490467,
+    "VaR95": 5.073043396042137,
+    "VaR95_se": 0.032714258363152296,
+    "CVaR95": 6.005050426698658,
+    "CVaR95_se": 0.06891008980084935,
+    "meanstd": -5.068260219633814,
+    "meanstd_se": 0.03723680714106819,
+    "mean_cost": 2.939408749526745,
+    "mean_cost_se": 0.006926877292616304
+  }
+}

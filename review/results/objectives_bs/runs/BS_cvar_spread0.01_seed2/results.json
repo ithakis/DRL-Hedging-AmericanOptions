@@ -1,0 +1,33 @@
+{
+  "run_name": "BS_cvar_spread0.01_seed2",
+  "selected_episode": 10000,
+  "val_score": 9.679544547972847,
+  "seconds_market": 0.020467281341552734,
+  "seconds_train": 6053.5071268081665,
+  "seconds_validation": 121.81831693649292,
+  "seconds_per_1000_episodes": 151.33767817020416,
+  "learner_steps": 149876,
+  "torch_threads": 1,
+  "cpu_count": 8,
+  "timing_seconds": {
+    "env": 161.91,
+    "kernel": 0.0,
+    "learn": 5645.95,
+    "validation": 121.82
+  },
+  "test": {
+    "n_paths": 8192.0,
+    "mean_pnl": -4.893149894674465,
+    "mean_pnl_se": 0.02317445034413657,
+    "std_pnl": 2.097383780674059,
+    "std_pnl_se": 0.020673584956634485,
+    "VaR95": 8.382555419649242,
+    "VaR95_se": 0.052390679086496375,
+    "CVaR95": 9.551249445505986,
+    "CVaR95_se": 0.07897588228785855,
+    "meanstd": -8.343346213883292,
+    "meanstd_se": 0.04302901718982153,
+    "mean_cost": 4.874351516714935,
+    "mean_cost_se": 0.012587150510903328
+  }
+}
